@@ -215,6 +215,14 @@ $("confirm").addEventListener("click", () => {
   toast(`抢购成功：${current.name}\n${money(v)} 元（演示）`);
 });
 
+// ---------- 底部导航 ----------
+document.querySelector(".tabbar").addEventListener("click", (e) => {
+  const a = e.target.closest("a"); if (!a) return;
+  e.preventDefault();
+  if (a.classList.contains("on")) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  toast(`「${a.textContent.trim()}」演示中暂未开放`);
+});
+
 // ---------- 启动 ----------
 renderFlash();
 renderList();
