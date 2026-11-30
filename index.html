@@ -50,7 +50,7 @@
 
     <!-- 精选理财 -->
     <section class="block">
-      <div class="block-head"><h2>精选理财</h2><a class="more" href="#">更多 ›</a></div>
+      <div class="block-head"><h2>精选理财</h2><a class="more" id="more" href="#">更多 ›</a></div>
       <div class="tabs" id="tabs"><button class="on" data-k="all">全部</button><button data-k="low">稳健低波</button><button data-k="mid">进阶收益</button></div>
       <ul class="list" id="list"></ul>
     </section>
@@ -76,6 +76,12 @@
       <p class="sheet-tip" id="sheet-tip"></p>
       <button class="confirm" id="confirm">确认购买（演示）</button>
     </div>
+  </section>
+
+  <!-- 更多理财弹层 -->
+  <section class="sheet" id="more-sheet" aria-hidden="true">
+    <div class="sheet-head"><h3>更多精选理财</h3><button class="close" id="more-close" aria-label="关闭">×</button></div>
+    <div class="sheet-body"><ul class="list" id="more-list"></ul></div>
   </section>
 
   <div class="toast" id="toast"></div>

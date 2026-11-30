@@ -39,6 +39,13 @@ const funds = [
   { name: "云杉科技成长", rate: 12.3, label: "近一年涨幅", tags: ["股票型", "R4 中高风险"], kind: "mid" },
 ];
 
+const moreFunds = [
+  { name: "云杉货币 A", rate: 1.98, label: "七日年化", tags: ["货币型", "R1 低风险"], kind: "low" },
+  { name: "云杉养老 2045", rate: 5.21, label: "近一年涨幅", tags: ["FOF", "R3 中风险"], kind: "mid" },
+  { name: "云杉海外精选", rate: 7.40, label: "近一年涨幅", tags: ["QDII", "R4 中高风险"], kind: "mid" },
+  { name: "云杉黄金 ETF 联接", rate: 8.75, label: "近一年涨幅", tags: ["指数型", "R4 中高风险"], kind: "mid" },
+];
+
 // ---------- 工具 ----------
 const $ = (id) => document.getElementById(id);
 const toast = (text) => { const t = $("toast"); t.textContent = text; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 1800); };
@@ -160,6 +167,23 @@ $("tabs").addEventListener("click", (e) => {
 });
 $("list").addEventListener("click", (e) => { if (e.target.closest(".go")) { e.preventDefault(); toast("产品详情演示中暂未开放"); } });
 
+// ---------- 精选理财 · 更多弹层 ----------
+function renderMore() {
+  $("more-list").innerHTML = [...funds, ...moreFunds].map((f) => `
+    <li><div class="l"><b>${f.rate.toFixed(2)}%</b><span>${f.label}</span></div>
+      <div class="m"><h5>${f.name}</h5><p>${f.tags.map((t) => `<em>${t}</em>`).join("")}</p></div>
+      <a class="go" href="#">去看看</a></li>`).join("");
+}
+function openMoreSheet() {
+  renderMore();
+  $("mask").classList.add("show"); $("more-sheet").classList.add("show"); $("more-sheet").setAttribute("aria-hidden", "false");
+}
+function closeMoreSheet() {
+  $("more-sheet").classList.remove("show"); $("more-sheet").setAttribute("aria-hidden", "true");
+}
+$("more").addEventListener("click", (e) => { e.preventDefault(); openMoreSheet(); });
+$("more-list").addEventListener("click", (e) => { if (e.target.closest(".go")) { e.preventDefault(); toast("产品详情演示中暂未开放"); } });
+
 // ---------- 购买弹层 ----------
 let current = null;
 function openSheet(p) {
@@ -180,8 +204,9 @@ $("amount").addEventListener("input", updateTip);
 document.querySelectorAll(".stepper button").forEach((b) => b.addEventListener("click", () => {
   $("amount").value = Math.max(0, (Number($("amount").value) || 0) + Number(b.dataset.d)); updateTip();
 }));
-$("mask").addEventListener("click", closeSheet);
+$("mask").addEventListener("click", () => { closeSheet(); closeMoreSheet(); });
 $("sheet-close").addEventListener("click", closeSheet);
+$("more-close").addEventListener("click", closeMoreSheet);
 $("confirm").addEventListener("click", () => {
   const v = Number($("amount").value) || 0;
   if (v < current.min) return toast(`最低 ${money(current.min)} 元起购`);
